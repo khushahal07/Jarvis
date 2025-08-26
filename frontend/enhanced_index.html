@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Jarvis AI Assistant</title>
+    <link rel="stylesheet" href="enhanced_style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script type="text/javascript" src="/eel.js"></script>
+</head>
+<body>
+    <!-- Floating Background Elements -->
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    
+    <div class="container">
+        <!-- Enhanced Header -->
+        <div class="header">
+            <h1><i class="fas fa-robot"></i> JARVIS AI</h1>
+            <p>Your Personal AI Assistant with Enhanced Effects</p>
+            
+            <!-- Status Indicator -->
+            <div class="status-indicator">
+                <div class="status-dot"></div>
+                <span>System Online - Ready to Assist</span>
+            </div>
+        </div>
+
+        <!-- Enhanced Chat Container -->
+        <div class="chat-container">
+            <!-- Message Display Area -->
+            <div class="message-display" id="messageDisplay">
+                <div class="message bot-message">
+                    <i class="fas fa-robot"></i>
+                    <strong>Jarvis:</strong> Hello! I'm your enhanced AI assistant. I'm ready to help you with anything you need!
+                </div>
+            </div>
+
+            <!-- Enhanced Input Area -->
+            <div class="input-area">
+                <input type="text" 
+                       id="chatbox" 
+                       class="chat-input" 
+                       placeholder="Type your message here... (Press Enter to send)"
+                       autocomplete="off">
+                
+                <button id="SendBtn" class="btn interactive">
+                    <i class="fas fa-paper-plane"></i> Send
+                </button>
+                
+                <button id="MicBtn" class="btn interactive">
+                    <i class="fas fa-microphone"></i> Voice
+                </button>
+            </div>
+
+            <!-- Quick Action Buttons -->
+            <div class="quick-actions">
+                <button class="btn quick-btn interactive" onclick="sendQuickMessage('hello')">
+                    <i class="fas fa-hand-wave"></i> Hello
+                </button>
+                <button class="btn quick-btn interactive" onclick="sendQuickMessage('what time is it')">
+                    <i class="fas fa-clock"></i> Time
+                </button>
+                <button class="btn quick-btn interactive" onclick="sendQuickMessage('tell me a joke')">
+                    <i class="fas fa-laugh"></i> Joke
+                </button>
+                <button class="btn quick-btn interactive" onclick="sendQuickMessage('how are you')">
+                    <i class="fas fa-heart"></i> How are you?
+                </button>
+            </div>
+
+            <!-- System Info -->
+            <div class="system-info">
+                <div class="info-item">
+                    <i class="fas fa-brain"></i>
+                    <span>AI Status: Active</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-microchip"></i>
+                    <span>Processing: Ready</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-volume-up"></i>
+                    <span>Voice: Enabled</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature Showcase -->
+        <div class="features">
+            <h3><i class="fas fa-star"></i> Available Features</h3>
+            <div class="feature-grid">
+                <div class="feature-card interactive">
+                    <i class="fas fa-search"></i>
+                    <h4>Web Search</h4>
+                    <p>Search the internet for information</p>
+                </div>
+                <div class="feature-card interactive">
+                    <i class="fab fa-youtube"></i>
+                    <h4>YouTube</h4>
+                    <p>Play videos and music</p>
+                </div>
+                <div class="feature-card interactive">
+                    <i class="fas fa-clock"></i>
+                    <h4>Time & Date</h4>
+                    <p>Get current time and date</p>
+                </div>
+                <div class="feature-card interactive">
+                    <i class="fas fa-laugh"></i>
+                    <h4>Jokes</h4>
+                    <p>Tell you funny jokes</p>
+                </div>
+                <div class="feature-card interactive">
+                    <i class="fas fa-comments"></i>
+                    <h4>Chat</h4>
+                    <p>Have conversations with you</p>
+                </div>
+                <div class="feature-card interactive">
+                    <i class="fas fa-music"></i>
+                    <h4>Music</h4>
+                    <p>Play your favorite music</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced JavaScript -->
+    <script>
+        // Initialize Eel
+        eel.expose(DisplayMessage);
+        eel.expose(receiverText);
+
+        // Global variables
+        let isProcessing = false;
+
+        // Display message function
+        function DisplayMessage(message) {
+            const messageDisplay = document.getElementById('messageDisplay');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message bot-message';
+            messageDiv.innerHTML = `<i class="fas fa-robot"></i> <strong>Jarvis:</strong> ${message}`;
+            messageDisplay.appendChild(messageDiv);
+            messageDisplay.scrollTop = messageDisplay.scrollHeight;
+            
+            // Add typing effect
+            messageDiv.style.opacity = '0';
+            messageDiv.style.transform = 'translateX(-20px)';
+            setTimeout(() => {
+                messageDiv.style.transition = 'all 0.5s ease';
+                messageDiv.style.opacity = '1';
+                messageDiv.style.transform = 'translateX(0)';
+            }, 100);
+        }
+
+        // Receiver text function
+        function receiverText(text) {
+            console.log('Received text:', text);
+        }
+
+        // Send message function
+        function sendMessage() {
+            const chatbox = document.getElementById('chatbox');
+            const message = chatbox.value.trim();
+            
+            if (message && !isProcessing) {
+                isProcessing = true;
+                
+                // Add user message to display
+                const messageDisplay = document.getElementById('messageDisplay');
+                const userMessageDiv = document.createElement('div');
+                userMessageDiv.className = 'message user-message';
+                userMessageDiv.innerHTML = `<i class="fas fa-user"></i> <strong>You:</strong> ${message}`;
+                messageDisplay.appendChild(userMessageDiv);
+                messageDisplay.scrollTop = messageDisplay.scrollHeight;
+                
+                // Clear input
+                chatbox.value = '';
+                
+                // Show processing indicator
+                const processingDiv = document.createElement('div');
+                processingDiv.className = 'message bot-message';
+                processingDiv.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <strong>Jarvis:</strong> <span class="typing">Processing...</span>';
+                messageDisplay.appendChild(processingDiv);
+                messageDisplay.scrollTop = messageDisplay.scrollHeight;
+                
+                // Call Jarvis
+                eel.jarvis_command(message)(function(response) {
+                    // Remove processing message
+                    messageDisplay.removeChild(processingDiv);
+                    isProcessing = false;
+                });
+            }
+        }
+
+        // Quick message function
+        function sendQuickMessage(message) {
+            document.getElementById('chatbox').value = message;
+            sendMessage();
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatbox = document.getElementById('chatbox');
+            const sendBtn = document.getElementById('SendBtn');
+            const micBtn = document.getElementById('MicBtn');
+
+            // Enter key to send
+            chatbox.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+
+            // Send button click
+            sendBtn.addEventListener('click', sendMessage);
+
+            // Mic button click
+            micBtn.addEventListener('click', function() {
+                eel.play_assistant_sound();
+                eel.jarvis_command()();
+            });
+
+            // Initialize Jarvis
+            setTimeout(() => {
+                eel.jarvis_init();
+            }, 1000);
+
+            // Add focus effect to input
+            chatbox.addEventListener('focus', function() {
+                this.parentElement.classList.add('focused');
+            });
+
+            chatbox.addEventListener('blur', function() {
+                this.parentElement.classList.remove('focused');
+            });
+
+            // Add hover effects to feature cards
+            document.querySelectorAll('.feature-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'j' && e.metaKey) {
+                e.preventDefault();
+                eel.play_assistant_sound();
+                eel.jarvis_command()();
+            }
+        });
+
+        // Add some dynamic effects
+        setInterval(() => {
+            const statusDot = document.querySelector('.status-dot');
+            if (statusDot) {
+                statusDot.style.background = isProcessing ? '#ffaa00' : '#00ff00';
+            }
+        }, 1000);
+    </script>
+
+    <!-- Additional CSS for new elements -->
+    <style>
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .quick-btn {
+            padding: 10px 15px;
+            font-size: 0.9rem;
+        }
+
+        .system-info {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .features {
+            margin-top: 40px;
+        }
+
+        .features h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #00d4ff;
+            font-size: 1.5rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .feature-card i {
+            font-size: 2rem;
+            color: #00d4ff;
+            margin-bottom: 10px;
+        }
+
+        .feature-card h4 {
+            color: #7dd3fc;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .focused {
+            transform: scale(1.02);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</body>
+</html>
